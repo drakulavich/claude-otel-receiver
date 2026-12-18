@@ -1,10 +1,18 @@
-# claude-otel-receiver
+<h1 align="center">claude-otel-receiver</h1>
 
-A local receiver for Claude Code's OpenTelemetry events and a weekly comparison over them, about 150 lines of [Bun](https://bun.sh) and no other dependencies.
+<p align="center">
+  <a href="https://github.com/drakulavich/claude-otel-receiver/actions/workflows/test.yml"><img src="https://github.com/drakulavich/claude-otel-receiver/actions/workflows/test.yml/badge.svg" alt="Tests"></a>
+  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="https://bun.sh"><img src="https://img.shields.io/badge/runtime-Bun-f9f1e1?logo=bun" alt="Bun"></a>
+</p>
 
-It answers questions like: did my hooks start refusing more calls this week, how many calls did auto mode refuse with no decision, and how much did coming back to a session after an hour cost.
+<p align="center"><b>See which of your Claude Code hooks, skills and settings help and which get in the way.</b><br>Claude Code's OpenTelemetry events go to a file on your machine, and once a week you compare them with the week before.</p>
 
-## Set up
+- **Catches what you don't notice** — calls refused by your hooks or by auto mode, failed tool calls, sessions resumed after the cache went cold
+- **Keeps only what it needs** — a fixed list of fields per event, so your email, commands and file paths never reach the disk
+- **Small** — two files, about 150 lines of TypeScript, no dependencies beyond [Bun](https://bun.sh), no Docker, no dashboard
+
+## Quick start
 
 Point Claude Code at the receiver in the `env` block of `~/.claude/settings.json`:
 
@@ -18,9 +26,10 @@ Point Claude Code at the receiver in the `env` block of `~/.claude/settings.json
 }
 ```
 
-Start the receiver and keep it running:
+Clone and start the receiver, and keep it running:
 
 ```sh
+git clone https://github.com/drakulavich/claude-otel-receiver && cd claude-otel-receiver
 bun receiver.ts
 ```
 
