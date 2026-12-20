@@ -1,0 +1,9 @@
+[fmt]
+printWidth = 160
+
+[lint]
+typeAware = true
+maxWarnings = 0
+
+[lint.rules]
+"import/no-cycle" = "error"
