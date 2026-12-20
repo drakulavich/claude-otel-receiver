@@ -71,6 +71,7 @@ Every variable and event is described in the [Claude Code monitoring docs](https
 bun install
 bun test
 bun check
+bun run lint
 ```
 
 The receiver test replays events that Claude Code 2.1.334 exported, with account values replaced.

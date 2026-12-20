@@ -9,7 +9,7 @@ const fixture = await Bun.file(join(import.meta.dir, "fixtures/otel-logs-2.1.334
 const dir = mkdtempSync(join(tmpdir(), "otel-receiver-"));
 const server = serve(0, dir);
 afterAll(() => {
-  server.stop(true);
+  void server.stop(true);
   rmSync(dir, { recursive: true, force: true });
 });
 
@@ -22,7 +22,7 @@ test("a logs export keeps only the signals, each with its own fields", async () 
   const lines = readFileSync(join(dir, files[0]!), "utf8")
     .trim()
     .split("\n")
-    .map((l) => JSON.parse(l));
+    .map((l): unknown => JSON.parse(l));
 
   const ids = { "session.id": "11111111-1111-4111-8111-111111111111", "prompt.id": "44444444-4444-4444-8444-444444444444", "service.version": "2.1.334" };
   expect(lines).toEqual([
